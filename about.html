@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Event | Slideshow</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Montserrat&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        :root {
+            --primary-dark: #1a1a1a;
+        }
+
+        * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+       .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: black;
+      border-bottom: 1px solid white;
+      box-shadow: 0px 1px 8px rgba(180, 179, 179, 0.657);
+      z-index: 1000;
+      /* make sure it's above everything */
+    }
+      .top {
+        background-color: rgb(98, 114, 112);
+        font-weight: 600;
+        padding: 7px 0px;
+      }
+
+      .top p {
+        font-size: 20px;
+        color: black;
+        margin-left: 48%;
+      }
+
+      .bottom {
+        background-color: black;
+        color: white;
+        padding: 20px;
+        display: flex;
+        gap: 60px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .bottom a {
+        color: white;
+        font-size: 24px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s ease;
+      }
+
+      .bottom a::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0%;
+        height: 2px;
+        background-color: white;
+        transition: 0.3s ease;
+      }
+
+      .bottom a:hover::after {
+        width: 100%;
+      }
+
+      .bottom a:hover {
+        color: #78a5a0;
+        transform: translateY(-2px) scale(1.05);
+      }
+
+        /* Slideshow styles
+        .slideshow-container {
+            width: 90%;
+            max-width: 1100px;
+            height: 300px;
+            margin: 40px auto 40px auto;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(25, 118, 210, 0.10);
+            overflow: hidden;
+            position: relative;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            height: 200px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: opacity 0.7s;
+        }
+        .slide img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 18px;
+        }
+        .slide.active {
+            display: block;
+            opacity: 1;
+            z-index: 1;
+        }
+        .slide.fade {
+            opacity: 0;
+        }
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(25, 118, 210, 0.15);
+            color: #1976d2;
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1.5em;
+            cursor: pointer;
+            z-index: 2;
+            transition: background 0.2s, color 0.2s;
+        }
+        .slider-arrow:hover {
+            background: #1976d2;
+            color: #fff;
+        }
+        .slider-arrow.left { left: 12px; }
+        .slider-arrow.right { right: 12px; }
+       
+        @media (max-width: 900px) {
+            .slideshow-container {
+                width: 98vw;
+                max-width: 99vw;
+                height: 120px;
+            }
+            .slide, .slide img {
+                height: 120px;
+            }
+        } */
+        .hero {
+            min-height: 60vh;
+            background: linear-gradient(120deg, #636363 60%, #969a9a 100%);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            margin-top:80px;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3.2em;
+            color: white;
+            font-weight: 800;
+            margin: 0 0 18px 0;
+            letter-spacing: 2px;
+            animation: fadeInDown 1.2s;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            color: white;
+            font-weight: 400;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.5s;
+        }
+
+        .hero .hero-bg-anim {
+            position: absolute;
+            width: 100vw;
+            height: 100%;
+            left: 0;
+            top: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: url('images/pcte.jpeg') center/cover no-repeat;
+            opacity: 0.09;
+            animation: scaleBg 12s infinite alternate;
+        }
+
+        @keyframes scaleBg {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.08);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .mission-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 48px;
+            padding: 60px 0 40px 0;
+        }
+
+        .mission-card {
+            background: linear-gradient(120deg, #ffffff);
+            border-radius: 18px;
+            box-shadow: 0 4px 32px 0 #10101133, 0 1.5px 8px 0 #0b0c0c22;
+
+
+            padding: 36px 32px;
+            max-width: 340px;
+            min-width: 260px;
+            text-align: center;
+            transition: transform 0.4s, box-shadow 0.4s;
+            animation: fadeInUp 1.2s;
+        }
+
+        .mission-card:hover {
+            transform: scale(1.05);
+            border: 2px solid #000000;
+            /* box-shadow: 0 8px 40px #030303cc, 0 0 32px #070707e0; */
+        }
+
+        .mission-icon {
+            font-size: 2.8em;
+            color: var(--primary);
+            margin-bottom: 18px;
+            animation: popIn 1.2s;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .mission-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .mission-desc {
+            font-size: 1.08em;
+            color: #333;
+        }
+
+        .highlights-section {
+            background: #ffffff;
+            padding: 60px 0 40px 0;
+        }
+
+        .highlights-grid {
+            display: flex;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 92px;
+            justify-content: center;
+            width: 1110px;
+            margin: 0 auto;
+        }
+
+        .highlight-card {
+            background: transparent;
+            border-radius: 20px;
+            box-shadow: 0 4px 32px 0 #09090933, 0 1.5px 8px 0 #26272722;
+            padding: 28px 18px 22px 18px;
+            min-width: 0;
+
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1.5px solid rgba(19, 24, 28, 0.13);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            transform: translateY(32px) scale(0.97);
+            transition: box-shadow 0.3s, transform 0.3s, border 0.3s, opacity 0.5s;
+        }
+
+        .highlight-card.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .highlight-card:hover {
+            /* box-shadow: 0 8px 40px #444444cc, 0 0 32px #02282555; */
+            border: 2.5px solid #141515;
+            transform: scale(1.045) translateY(-4px);
+        }
+
+        .highlight-icon {
+            font-size: 2.1em;
+
+            margin-bottom: 8px;
+            margin-top: -8px;
+            filter: drop-shadow(0 2px 8px #00bfae44);
+            background: linear-gradient(90deg, #060606 60%, #253130 100%);
+            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 2px 12px #1976d244;
+        }
+
+        .highlight-number {
+            font-size: 2em;
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #1976d2 60%, #00bfae 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .premium-gradient {
+            background: linear-gradient(90deg, #1976d2 60%, #00bfae 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight-title {
+            font-size: 1.08em;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 4px;
+        }
+
+        .highlight-desc {
+            color: #000000;
+            font-size: 0.98em;
+        }
+
+        @media (max-width: 900px) {
+            .highlights-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .highlight-card {
+                max-width: 95vw;
+            }
+        }
+
+        .team-section {
+            background: #f5f5f5;
+            padding: 60px 0 40px 0;
+
+        }
+
+        .team-title {
+            text-align: center;
+            font-size: 2.2em;
+            font-weight: 800;
+            color: #152423;
+            margin-bottom: 36px;
+            letter-spacing: 1.2px;
+        }
+
+        .team-grid {
+            display: flex;
+            gap: 80px;
+
+            justify-content: center;
+        }
+
+        .team-card {
+            background: rgb(255, 255, 255);
+            border-radius: 10px;
+            box-shadow: 0 4px 32px 0 #8c8c8d33;
+            padding: 28px 18px;
+            width: 200px;
+            color: #000;
+            /* font-family: 'Poppins', sans-serif; */
+            font-size: 1.08em;
+            transition: transform 0.4s ease, box-shadow 0.3s ease, border-radius 0.3s ease;
+            opacity: 0;
+            /* transform: scale(1); */
+            overflow: hidden;
+            transition: 1s ease;
+        }
+
+        .team-card:hover {
+            box-shadow: 0 2px 10px #6e6e6ecc;
+            border: 2px solid #090909;
+            transform: scale(1.5);
+        }
+        .team-card.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .team-img {
+            margin-left: 40px;
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 12px;
+            border: 3px solid #0a2a27;
+            /* box-shadow: 0 0 16px #2d2e2f99; */
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+
+
+        .team-name {
+            font-weight: 700;
+            font-size: 1.15em;
+            color: #000000;
+            margin-bottom: 4px;
+            align-items: baseline;
+            display: flex;
+            justify-content: center;
+        }
+
+        .team-role {
+            font-size: 0.98em;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        @media (max-width: 900px) {
+            .team-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+
+
+        }
+
+       .footer {
+        background-color: black;
+        color: rgb(126, 147, 144);
+        padding-top: 35px;
+        width: 100%;
+        padding-left: 0px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+      }
+
+      .footer-headings {
+        color: white;
+        font-size: 23px;
+      }
+
+      .footer a {
+        color: rgb(126, 147, 144);
+        text-decoration: none;
+        font-size: 18px;
+        display: flex;
+        margin-top: 7%;
+        text-align: center;
+        transition: 0.3s ease;
+      }
+
+      .footer ul {
+        list-style: none;
+        text-align: center;
+      }
+
+      .newsletter-text {
+        color: white;
+        height: auto;
+        width: auto;
+        font-size: 23px;
+      }
+
+      .footer input {
+        border-radius: 5px;
+        padding: 5px;
+        color: black;
+        background-color: white;
+        margin-top: 20px;
+        width: 200px;
+      }
+
+      .footer button {
+        padding: 5px;
+        border-radius: 5px;
+        background-color: rgb(69, 80, 78);
+        color: white;
+        border: none;
+        transition: 0.3s ease;
+      }
+
+      .footer button:hover {
+        background-color: rgb(76, 90, 87);
+        padding: 7px;
+      }
+
+      .footer a:hover {
+        transform: scale(1.02);
+        color: white;
+      }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+      <div class="top">
+        <p>@PCTE</p>
+      </div>
+      <div class="bottom">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="contact uss.html">Contact</a>
+      </div>
+    </div>
+    <section class="hero">
+        <div class="hero-bg-anim"></div>
+        <h1 class="hero-title">About PCTE Event Display</h1>
+        <p class="hero-desc">Empowering campus life with technology, creativity, and community spirit. Discover our
+            journey, mission, and the passionate team behind the scenes.</p>
+    </section>
+
+    <!-- Slideshow
+    <div class="slideshow-container">
+        <button class="slider-arrow left" onclick="plusSlides(-1)">&#10094;</button>
+        <button class="slider-arrow right" onclick="plusSlides(1)">&#10095;</button>
+        <div class="slide fade">
+            <img src="images/diwali night(1).jpg" alt="Slide 1">
+        </div>
+        <div class="slide fade">
+            <img src="images/diwali night(3).jpg" alt="Slide 2">
+        </div>
+        <div class="slide fade">
+            <img src="images/fashion.webp" alt="Slide 3">
+        </div>
+        <div class="slide fade">
+            <img src="images/fashion2.webp" alt="Slide 4">
+        </div>
+        <div class="slide fade">
+            <img src="images/fashion4.webp" alt="Slide 5">
+        </div>
+        <div class="slide fade">
+            <img src="images/fashion6.webp" alt="Slide 6">
+        </div>
+        <div class="dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+        </div>
+    </div> -->
+
+    <section class="mission-section">
+        <div class="mission-card" style="animation-delay:0.1s;">
+            <div class="mission-icon">🎯</div>
+            <div class="mission-title">Our Mission</div>
+            <div class="mission-desc">To connect, inform, and inspire the PCTE community by making every event
+                accessible, engaging, and memorable for all.</div>
+        </div>
+        <div class="mission-card" style="animation-delay:0.3s;">
+            <div class="mission-icon">🚀</div>
+            <div class="mission-title">Our Vision</div>
+            <div class="mission-desc">To be the leading digital platform for campus events, fostering innovation,
+                participation, and lifelong memories.</div>
+        </div>
+        <div class="mission-card" style="animation-delay:0.5s;">
+            <div class="mission-icon">🤝</div>
+            <div class="mission-title">Our Values</div>
+            <div class="mission-desc">Collaboration, inclusivity, creativity, and a relentless drive for excellence in
+                everything we do.</div>
+        </div>
+    </section>
+    <!-- Journey & Highlights Section as Premium Cards -->
+    <section class="highlights-section" id="highlights">
+        <div class="highlights-grid">
+            <div class="highlight-card" data-target="2022">
+                <div class="highlight-icon premium-icon">🚀</div>
+                <div class="highlight-number premium-gradient" id="highlight-year">0</div>
+                <div class="highlight-title">Platform Launch</div>
+                <div class="highlight-desc">First version of the PCTE Event Display platform launched.</div>
+            </div>
+            <div class="highlight-card" data-target="100">
+                <div class="highlight-icon premium-icon">🎉</div>
+                <div class="highlight-number premium-gradient" id="highlight-events">0</div>
+                <div class="highlight-title">Events Hosted</div>
+                <div class="highlight-desc">Over 100 events managed and displayed.</div>
+            </div>
+            <div class="highlight-card" data-target="7">
+                <div class="highlight-icon premium-icon">🏆</div>
+                <div class="highlight-number premium-gradient" id="highlight-awards">0</div>
+                <div class="highlight-title">Award for Innovation</div>
+                <div class="highlight-desc">Best Campus Innovation award received.</div>
+            </div>
+            <div class="highlight-card" data-target="2024">
+                <div class="highlight-icon premium-icon">📱</div>
+                <div class="highlight-number premium-gradient" id="highlight-app">0</div>
+                <div class="highlight-title">Mobile App Launch</div>
+                <div class="highlight-desc">Dedicated mobile app for real-time updates.</div>
+            </div>
+        </div>
+    </section>
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <div class="team-title">Meet Our Team</div>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="images/pic3.webp" alt="Prince Khatri" class="team-img" />
+                <div class="team-name">Prince Khatri</div>
+                <div class="team-role">Full Stack Developer</div>
+            </div>
+            <div class="team-card">
+                <img src="images/pic1.jpg" alt="Kumari Suhani" class="team-img" />
+                <div class="team-name">Kumari Suhani</div>
+                <div class="team-role">UI/UX Designer</div>
+            </div>
+            <div class="team-card">
+                <img src="images/pic2.png" alt="Shaina Channa" class="team-img" />
+                <div class="team-name">Shaina Chanana</div>
+                <div class="team-role">Frontend Engineer</div>
+            </div>
+            <div class="team-card">
+                <img src="images/pic4.png" alt="Vishesh Sharma" class="team-img" />
+                <div class="team-name">Vishesh Sharma</div>
+                <div class="team-role">Backend Engineer</div>
+            </div>
+        </div>
+    </section>
+    <div class="footer">
+      <div class="newsletter-text">
+        Join newsletter for updates !<br />
+        <input type="email" name="email" placeholder="example@gmail.com" />
+        <button onclick="alert('Subscribed')">Subscribe</button>
+      </div>
+      <div class="footer-headings">
+        Quick Links
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="events.html">Events</a></li>
+          <li><a href="photos.html">Gallery</a></li>
+          <li><a href="contact.html">contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-headings">
+        Social Community
+        <ul>
+          <li>
+            <a
+              href="https://www.instagram.com/pcteofficial/?hl=en"
+              target="_blank"
+              ><i class="fa-brands fa-instagram"></i> &nbsp instagram</a
+            >
+          </li>
+          <li>
+            <a href="https://www.facebook.com/pctegroup/" target="_blank"
+              ><i class="fa-brands fa-facebook"></i> &nbsp facebook</a
+            >
+          </li>
+          <li>
+            <a
+              href="https://in.linkedin.com/school/pcte-ludhiana/"
+              target="_blank"
+              ><i class="fa-brands fa-linkedin"></i> &nbsp linkedin</a
+            >
+          </li>
+          <li>
+            <a href="https://x.com/pcteofficial" target="_blank"
+              ><i class="fa-brands fa-twitter"></i>&nbsp Twitter</a
+            >
+          </li>
+          <br /><br />
+        </ul>
+      </div>
+
+      <div class="footer-headings">
+        Contact
+        <ul>
+          <li>
+            <a href="https://maps.app.goo.gl/dE5YNQQFZgytxmucA" target="_blank"
+              ><i class="fa-solid fa-location-dot"></i>&nbsp PCTE Group of
+              Institutes</a
+            >
+          </li>
+          <li>
+            <a href="mailto:info@pcte.edu.in"
+              ><i class="fa-regular fa-envelope"></i>&nbsp info@pcte.edu.in</a
+            >
+          </li>
+          <li>
+            <a href="mailto:info@pcte.edu.in"
+              ><i class="fa-solid fa-phone"></i>&nbsp 0161-2888-500</a
+            >
+          </li>
+        </ul>
+      </div>
+    <!-- <script>
+    let slideIndex = 0;
+    const slides = document.getElementsByClassName("slide");
+    const dots = document.getElementsByClassName("dot");
+    let autoSlideTimeout;
+
+    function showSlides(n) {
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+            slides[i].classList.add("fade");
+        }
+        for (let i = 0; i < dots.length; i++) {
+            dots[i].classList.remove("active");
+        }
+        slides[n].classList.add("active");
+        slides[n].classList.remove("fade");
+        dots[n].classList.add("active");
+    }
+
+    function plusSlides(n) {
+        slideIndex = (slideIndex + n + slides.length) % slides.length;
+        showSlides(slideIndex);
+        resetAutoSlides();
+    }
+
+    function currentSlide(n) {
+        slideIndex = n;
+        showSlides(slideIndex);
+        resetAutoSlides();
+    }
+
+    function autoSlides() {
+        slideIndex = (slideIndex + 1) % slides.length;
+        showSlides(slideIndex);
+        autoSlideTimeout = setTimeout(autoSlides, 3000);
+    }
+
+    function resetAutoSlides() {
+        clearTimeout(autoSlideTimeout);
+        autoSlideTimeout = setTimeout(autoSlides, 3000);
+    }
+
+    // Dot click events
+    for (let i = 0; i < dots.length; i++) {
+        dots[i].onclick = function() { currentSlide(i); };
+    }
+
+    showSlides(slideIndex);
+    autoSlideTimeout = setTimeout(autoSlides, 3000);
+    </script> -->
+    <script>
+        // Animated number counters for highlights
+        function animateHighlightNumbers() {
+            document.querySelectorAll('.highlight-card').forEach(card => {
+                const numberEl = card.querySelector('.highlight-number');
+                const target = +card.getAttribute('data-target');
+                let count = 0;
+                let increment = Math.ceil(target / 60);
+                if (increment < 1) increment = 1;
+                function update() {
+                    if (count < target) {
+                        count += increment;
+                        if (count > target) count = target;
+                        numberEl.textContent = count;
+                        setTimeout(update, 18);
+                    } else {
+                        numberEl.textContent = target;
+                    }
+                }
+                update();
+            });
+        }
+        // Reveal cards on scroll
+        function revealHighlightCards() {
+            const cards = document.querySelectorAll('.highlight-card');
+            function check() {
+                const trigger = window.innerHeight * 0.92;
+                cards.forEach(card => {
+                    const top = card.getBoundingClientRect().top;
+                    if (top < trigger) card.classList.add('visible');
+                });
+            }
+            window.addEventListener('scroll', check);
+            check();
+        }
+        // Reveal team cards on scroll
+        function revealTeamCards() {
+            const cards = document.querySelectorAll('.team-card');
+            function check() {
+                const trigger = window.innerHeight * 0.92;
+                cards.forEach(card => {
+                    const top = card.getBoundingClientRect().top;
+                    if (top < trigger) card.classList.add('visible');
+                });
+            }
+            window.addEventListener('scroll', check);
+            check();
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            animateHighlightNumbers();
+            revealHighlightCards();
+            revealTeamCards();
+        });
+    </script>
+</body>
+
+</html>
